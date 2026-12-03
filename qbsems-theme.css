@@ -1,0 +1,13 @@
+/* QBSEMS light theme layer + square selection controls + footer + ticket print */
+:root{--page:#f0f7ff;--sidebar:#eaf3fe;--navy:#d6e8fb;--text:#12345a;--muted:#6685a5;--border:#d2e1ef;--blue:#0875df}
+body{background:#f0f7ff;color:#12345a;padding-bottom:34px}
+.sidebar{background:#eaf3fe!important;border-right:1px solid #d2e1ef}
+.sidebar,.sidebar a,.sidebar span,.sidebar p,.sidebar small,.sidebar h1,.sidebar h2,.sidebar h3{color:#12345a!important}
+.sidebar a.active,.sidebar .nav-link.active,.sidebar .active{background:#fff!important;color:#0875df!important;box-shadow:0 1px 4px rgba(8,117,223,.15)}
+input[type=radio],#priorityLane{-webkit-appearance:none;appearance:none;width:18px;height:18px;border:2px solid #0875df;border-radius:4px;background:#fff;display:inline-grid;place-content:center;vertical-align:middle;cursor:pointer}
+input[type=radio]:checked,#priorityLane:checked{background:#0875df}
+input[type=radio]:checked::after,#priorityLane:checked::after{content:"✓";color:#fff;font-size:13px;line-height:1}
+#qbFooter{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:7px 14px;background:#fff;border-top:1px solid #d2e1ef;color:#6685a5;font-size:12px;text-align:center}
+@media print{body *{visibility:hidden}#ticketModal,#ticketModal *{visibility:visible}#ticketModal{position:absolute;left:0;top:0;width:100%}#printTicket,#doneButton,#closeModal{display:none!important}}
+.tv-title-bar h1{color:#12345a!important}
+#priorityLane{width:18px!important;height:18px!important;min-width:18px;padding:0!important;flex:none;margin:0}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QBSEMS | Queue Status</title>
+<style>
+body{margin:0;background:#dfe9f5;color:#12345a;font:15px/1.45 system-ui,sans-serif}
+main{position:relative;max-width:380px;min-height:640px;margin:24px auto 12px;padding:30px 14px 18px;background:#f4f6f9;border:8px solid #222;border-radius:34px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+main::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:64px;height:6px;border-radius:99px;background:#222}header{display:flex;align-items:center;gap:10px;margin-bottom:12px}header img{width:44px;height:44px;border-radius:50%}
+h1{font-size:18px;margin:0}h2{font-size:15px;margin:18px 0 0}.mu{color:#6685a5;font-size:13px}
+.card{background:#fff;border:1px solid #d2e1ef;border-radius:12px;padding:12px;margin-top:10px}.row{display:flex;gap:8px}
+input{flex:1;padding:10px;border:1px solid #d2e1ef;border-radius:8px;font:inherit;text-transform:uppercase}
+button{border:0;border-radius:10px;padding:10px 16px;background:#0875df;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.big{font-size:44px;font-weight:800;text-align:center}.ban{padding:10px;border-radius:10px;font-weight:700;text-align:center;margin-top:10px}
+.ok{background:#d9f5e3;color:#0d5a2d}.wr{background:#fff1d6;color:#7a4b00}.in{background:#e1ecff;color:#143f8f}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+footer{text-align:center;font-size:12px;color:#6685a5;padding:8px 12px 24px}
+@media (max-width:480px){body{background:#f4f6f9}main{max-width:none;min-height:100vh;margin:0;border:0;border-radius:0;box-shadow:none;padding:16px}main::before{display:none}}
+</style></head><body><main>
+<header><img src="ctulogo.jpg" alt="CTU"><div><h1>Queue status</h1><div class="mu">Live · no login needed</div></div></header>
+<div class="mu" style="margin:0 0 4px">Enter your ticket number</div><div class="row"><input id="tk" placeholder="e.g. S-004"><button id="go">Track</button></div>
+<div id="me"></div><h2>Now serving</h2><div id="board"></div>
+</main><footer>QBSEMS · CTU – Ginatilan Extension Campus · Last updated <b data-upd>—</b></footer>
+<script src="../queue-core.js"></script>
+<script>
+const $=id=>document.getElementById(id);let my=(new URLSearchParams(location.search).get("t")||"").toUpperCase();$("tk").value=my;
+$("go").onclick=()=>{my=$("tk").value.trim().toUpperCase();draw()};
+function draw(){const s=Q.load();let h="";const t=my&&Q.find(s,my);
+if(my&&!t)h='<div class="ban wr">Ticket not found</div>';
+else if(t){const O=Q.OFF[t.o],w=Q.wait(s,t.o),i=w.findIndex(x=>x.id===t.id);
+if(t.st==="serving")h=`<div class="ban ok">It’s your turn! Go to ${O.n}, ${O.loc}</div>`;
+else if(t.st==="waiting"){const off=!Q.up(s,t.o);h=`<div class="card"><div class="mu" style="text-align:center">Your ticket</div><div class="big">${t.id}</div><div style="text-align:center;font-weight:700">${O.n}${t.pr?" · PRIORITY":""}</div><div style="text-align:center"><b>${i}</b> ahead of you · est. wait <b>${Math.round(i*Q.est(s,t.o))} min</b></div><div class="mu" style="text-align:center">Go to: ${O.n}, ${O.loc}</div></div>`+(off?`<div class="ban wr">${O.n} is currently offline. Please wait for the update.</div>`:i<=2?`<div class="ban wr">Almost your turn. Please come near ${O.n}.</div>`:'<div class="ban in">You can relax. This page updates itself.</div>')}
+else h=`<div class="ban in">${t.st==="done"?"All offices completed for "+t.id+".":"Ticket status: "+t.st}</div>`;
+h+=`<div class="mu" style="margin-top:8px">Route: ${Q.routeText(t)} · your number stays ${t.id}</div>`}
+$("me").innerHTML=h;
+$("board").innerHTML=Object.keys(Q.OFF).map(k=>{const on=Q.up(s,k),b=s.stat[k]==="break";return`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>${Q.OFF[k].n}</b><div class="mu"><span class="dot" style="background:${on?(b?"#e0a100":"#00bd68"):"#c0392b"}"></span>${on?(b?"On break":"Online"):"Offline"} · ${Q.OFF[k].loc}</div><div class="mu">Avg service (real): ${Q.fmt(Q.avg(s,k))}</div></div><div style="text-align:right"><div style="font-size:22px;font-weight:800">${on?s.sv[k]||"—":"—"}</div><div class="mu">${Q.wait(s,k).length} waiting</div></div></div>`}).join("")}
+Q.sub(draw);
+</script></body></html>

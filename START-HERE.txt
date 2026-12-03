@@ -1,0 +1,10 @@
+QBSEMS - how to run
+1. MySQL: run query.sql once. 2. backend/.env (see .env.example) with your MySQL login.
+3. cd backend, npm install, npm start. 4. Open http://localhost:3000 (Login). Phones on the same Wi-Fi use http://<PC-IP>:3000, which is also what the ticket QR code points to.
+TV page: click once so the browser allows sound. Queue state is saved in MySQL (system_settings.queue_state).
+Without the backend (files opened directly) the pages still work, but only inside one browser and no QR for phones.
+
+Sign in on the Login page (any username + password of 6+ characters for now) and you go to the Dashboard. Logout returns to Login. To skip the Login page, set AUTO_LOGIN=true in qbsems-nav.js.
+
+Staff accounts: Settings > User & Role Management > Add User (name, username, password 6+, role). With the backend they are saved in MySQL (users table, passwords hashed). The Login page checks them (wrong password / deactivated accounts are refused). Usernames that were never added still get in for demo; set STRICT_LOGIN=true in qbsems-nav.js to allow ONLY registered accounts.
+Office Enabled/Disabled (Settings > Office Configuration, then Save Changes): a disabled office cannot get new tickets, is greyed out on Issue Ticket, shows DISABLED on the Dashboard and CLOSED on the TV. Students already waiting there can still be served. The daily Online / On break / Offline status is set by staff on Queue Management.

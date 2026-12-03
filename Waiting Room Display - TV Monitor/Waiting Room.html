@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QBSEMS | Waiting Room Display</title>
+    <link rel="stylesheet" href="Waiting Room.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+<script src="../qbsems-nav.js"></script>
+<link rel="stylesheet" href="../qbsems-theme.css">
+</head>
+<body>
+
+    <!-- =================================
+         TOP HEADER
+    ================================== -->
+    <header class="tv-header">
+        <div class="brand">
+            <div class="logo-container">
+                <img src="ctulogo(5).jpg" alt="CTU Ginatilan Logo">
+            </div>
+            <div class="brand-text">
+                <h2>CTU – Ginatilan</h2>
+                <p>Extension Campus · School Enrollment System</p>
+            </div>
+        </div>
+
+        <div class="tv-header-right">
+            <span class="date-time" id="dateTime"></span>
+        </div>
+    </header>
+
+
+    <!-- =================================
+         MAIN DISPLAY CONTENT
+    ================================== -->
+    <main class="tv-main">
+
+        <div class="tv-title-bar">
+            <h1>NOW SERVING</h1>
+            <span class="live-status"><span class="pulse-dot"></span> Live updates</span>
+        </div>
+
+        <div class="offices-grid">
+            <div class="office-card registrar-card">
+                <div class="card-body">
+                    <div class="office-name">REGISTRAR</div>
+                    <h1 id="regServing">—</h1>
+                    <div class="office-loc" id="regLoc"></div>
+                    <div class="next-line">Next: <span id="regNext">—</span></div>
+                    <div class="wait-line" id="regWaiting">0 waiting</div>
+                </div>
+            </div>
+            <div class="office-card nurse-card">
+                <div class="card-body">
+                    <div class="office-name">NURSE</div>
+                    <h1 id="nurseServing">—</h1>
+                    <div class="office-loc" id="nurseLoc"></div>
+                    <div class="next-line">Next: <span id="nurseNext">—</span></div>
+                    <div class="wait-line" id="nurseWaiting">0 waiting</div>
+                </div>
+            </div>
+            <div class="office-card mis-card">
+                <div class="card-body">
+                    <div class="office-name">MIS</div>
+                    <h1 id="misServing">—</h1>
+                    <div class="office-loc" id="misLoc"></div>
+                    <div class="next-line">Next: <span id="misNext">—</span></div>
+                    <div class="wait-line" id="misWaiting">0 waiting</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tv-ticker"><span id="tickerText"></span></div>
+
+    </main>
+
+    <script src="../queue-core.js"></script>
+<script src="../queue-tv.js"></script>
+</body>
+</html>
